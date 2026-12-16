@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portal SIMHR & Keuangan - PT Nusantara System</title>
+  </head>
+  <body class="bg-gray-100 text-gray-800 font-sans antialiased min-h-screen pb-12">
+    <!-- Legacy Header PHP Simulation -->
+    <header class="bg-blue-900 text-white p-4 shadow-md flex justify-between items-center">
+      <div>
+        <h1 class="text-xl font-bold">SIMHR Portal & Internal Finance (v2.4 Legacy)</h1>
+        <p class="text-xs text-blue-200">PT Nusantara Internal Corporate System</p>
+      </div>
+      <div class="text-right text-xs">
+        <p class="font-medium">User Logged In: <strong>Ahmad Dahlan (NIK: 88402)</strong></p>
+        <p class="text-blue-300">Divisi Teknologi Informasi</p>
+      </div>
+    </header>
+
+    <!-- Main Content (Simulating legacy server-side PHP page) -->
+    <main class="max-w-7xl mx-auto p-6 space-y-8">
+      <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded text-sm text-yellow-800 shadow-sm">
+        <strong>Catatan IT:</strong> Halaman ini disajikan oleh backend PHP legacy. Modul interaktif di bawah di-mount menggunakan Vue 3 Islands.
+      </div>
+
+      <!-- Section 1: Dashboard Ringkasan Karyawan -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Legacy PHP HTML Block 1 -->
+        <div class="bg-white p-5 rounded-lg shadow-sm border border-gray-200">
+          <h2 class="text-lg font-semibold text-gray-700 mb-1 border-b pb-2">Ringkasan Hak Cuti Karyawan</h2>
+          <p class="text-xs text-gray-500 mb-4">Data cuti diambil dari sistem database HRIS legacy.</p>
+
+          <!-- Vue Island: Sisa Cuti Widget (Immediate mount) -->
+          <div
+            class="vue-island"
+            data-widget="SisaCuti"
+            data-prop-karyawan-id="EMP-88402"
+            data-prop-nama-karyawan="Ahmad Dahlan"
+            data-prop-cuti-tahunan="12"
+            data-prop-cuti-terpakai="4"
+            data-prop-cuti-bersama="2"
+          >
+            <!-- Fallback PHP HTML before hydration -->
+            <div class="p-4 bg-gray-50 rounded border border-gray-100 animate-pulse text-xs text-gray-400 text-center">
+              Memuat widget sisa cuti...
+            </div>
+          </div>
+        </div>
+
+        <!-- Legacy PHP HTML Block 2 -->
+        <div class="bg-white p-5 rounded-lg shadow-sm border border-gray-200">
+          <h2 class="text-lg font-semibold text-gray-700 mb-1 border-b pb-2">Persetujuan Lembur (Overtime Approval)</h2>
+          <p class="text-xs text-gray-500 mb-4">Pengajuan lembur tim yang membutuhkan persetujuan SPV.</p>
+
+          <!-- Vue Island: Persetujuan Lembur Widget -->
+          <div
+            class="vue-island"
+            data-widget="PersetujuanLembur"
+            data-prop-spv-id="EMP-88402"
+            data-prop-departemen="Teknologi Informasi"
+          >
+            <!-- Fallback PHP HTML before hydration -->
+            <div class="p-4 bg-gray-50 rounded border border-gray-100 animate-pulse text-xs text-gray-400 text-center">
+              Memuat widget persetujuan lembur...
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Scroll Spacer to test Lazy Hydration Observer -->
+      <section class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 space-y-4">
+        <h3 class="text-md font-bold text-gray-700">Daftar Pengumuman Internal & Peraturan Perusahaan</h3>
+        <p class="text-sm text-gray-600">Berikut adalah penyesuaian potongan PPh21 dan skema lembur karyawan tahun 2026.</p>
+        <div class="h-64 bg-gray-50 border border-dashed border-gray-300 rounded flex items-center justify-center text-gray-400 text-sm">
+          [ Space Konten PHP Server-Rendered - Scroll Ke Bawah Untuk Lazy Hydration Island ]
+        </div>
+      </section>
+
+      <!-- Section 3: Bottom lazy-loaded Island widget -->
+      <section class="bg-white p-5 rounded-lg shadow-sm border border-gray-200">
+        <h2 class="text-lg font-semibold text-gray-700 mb-1 border-b pb-2">Widget Cuti Tambahan (Lazy Loaded)</h2>
+        <p class="text-xs text-gray-500 mb-4">Komponen ini baru di-hydrate saat elemen masuk viewport.</p>
+        
+        <div
+          class="vue-island"
+          data-widget="SisaCuti"
+          data-prop-karyawan-id="EMP-94021"
+          data-prop-nama-karyawan="Budi Santoso"
+          data-prop-cuti-tahunan="14"
+          data-prop-cuti-terpakai="8"
+          data-prop-cuti-bersama="2"
+          data-lazy="true"
+        >
+          <div class="p-4 bg-gray-50 rounded border border-dashed border-gray-300 text-xs text-gray-500 text-center">
+            Widget Sisa Cuti (Budi Santoso) akan dimuat saat bagian ini terlihat di layar...
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
